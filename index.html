@@ -1,0 +1,35 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一批帆布包的采购账 · 电商效率工具箱</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6ef;color:#133a33;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}main,header,footer{max-width:820px;margin:auto;padding:0 22px}header,footer,nav,.line,.hero,.options{display:flex;align-items:center;justify-content:space-between;gap:8px}header{height:76px;border-bottom:1px solid #d8ddd5}header b:before{content:"";display:inline-block;background:#0e5e4b;width:14px;height:14px;transform:rotate(30deg);margin-right:12px;border-radius:3px}small,.muted{color:#536c65;font-size:14px}h1,h2,p{margin:0}h1{font-size:clamp(25px,4vw,40px);letter-spacing:-1px;line-height:1.24;margin:8px 0}h2{font-size:22px;line-height:1.4;margin-bottom:10px}.hero{padding:30px 0}.hero img{width:24%;max-width:154px;transform:rotate(5deg);border:6px solid white;box-shadow:0 8px 18px #22382a20;border-radius:18px;margin-right:2%}
+button,a{font:inherit;cursor:pointer;border:none;color:inherit;background:none;text-decoration:none;border-radius:10px;padding:10px 16px;font-weight:600}nav button{flex:1;padding:12px 0}button:hover{background:#dde7df}button[aria-pressed=true],a{background:#125946;color:white}section{background:white;border:1px solid #dfe4d9;border-radius:20px;padding:clamp(16px,4vw,30px);margin:12px 0 20px}section>p{color:#526961}section .options{justify-content:flex-start;margin:18px 0;flex-wrap:wrap}.options button{border:1px solid #dfe6de;padding:7px 18px}.line{border-top:1px solid #e2e8df;padding:12px 0}.line strong{font-size:22px;font-variant-numeric:tabular-nums}.line small{display:block}.note{background:#e8f3ec;border-radius:12px;padding:14px 16px;color:#0b5a47;margin-top:10px;font-weight:600}.hot{color:#963e1e;background:#fff1de}details{margin:20px 0 12px}summary{cursor:pointer;font-weight:bold}details img{display:block;width:100%;margin-top:14px}details a{padding:0;background:none;color:#145d49;text-decoration:underline}.photos{display:flex;gap:10px;margin:18px 0}.photos button{padding:4px;border:2px solid #dde4de;flex:1;min-width:0;font-size:14px}.photos img{width:100%;display:block;border-radius:7px}.photos button[aria-pressed=true]{border-color:#125946}footer{padding-top:22px;padding-bottom:28px;border-top:1px solid #ccd6ce}footer a{flex-shrink:0}footer small{display:block}.muted{margin-bottom:22px}button:focus-visible,a:focus-visible{outline:3px solid #bf6a25}
+@media(max-width:550px){main,header,footer{padding-left:14px;padding-right:14px}body{font-size:15px}header{height:60px}.hero{padding:20px 0}.hero img{width:22%;border-width:3px}.hero p{font-size:13px}h2{font-size:19px}.options button{padding:6px 12px}footer{align-items:stretch;flex-direction:column;text-align:center}.photos button{font-size:12px}nav button{font-size:14px}}
+</style>
+<header><b>电商效率工具箱</b><small>互动演示 · 模拟数据</small></header>
+<main><div class="hero"><div><small>BAG-02　/　帆布包</small><h1>一批帆布包的采购账</h1><p>换个采购量，看看哪家报价更划算。</p></div><img src="bag0.svg" alt="帆布包示例"></div>
+<nav aria-label="演示环节"><button data-page="0">01　比价</button><button data-page="1">02　配图</button><button data-page="2">03　核单</button></nav>
+<section id="panel"></section><p class="muted">此页只演示固定案例，不接收文件。完整版可导入自己的表格和图片，导出比价明细、图片压缩包和核单报告。实际下单量如有变化，请先修正核单数量。</p>
+</main><footer><div><b>整套含联动工作台与三款独立工具</b><small>电脑端解压使用 · Chrome / Edge · 离线处理</small></div><a href="https://mbd.pub/o/bread/YZaZlp5wag==" rel="noopener" target="_blank">面包多查看整套　¥79 ↗</a></footer>
+<script>
+const panel=document.getElementById('panel'),tabs=[...document.querySelectorAll('nav button')];
+let step=0,qty=40,photo=0,received=38;
+const row=(name,sub,value)=>'<div class="line"><div><b>'+name+'</b><small>'+sub+'</small></div><strong>'+value+'</strong></div>';
+function render(focus){
+ tabs.forEach((x,i)=>x.setAttribute('aria-pressed',i===step));
+ const opts=(values,current)=>'<div class="options">'+values.map(v=>'<button data-v="'+v+'" aria-pressed="'+(v===current)+'">'+v+' 件</button>').join('')+'</div>';
+ let str='';
+ if(step===0){
+ const a=Math.ceil(qty/10),b=Math.ceil(qty/20),x=a*180,y=b*340+14;
+ str='<h2>每件便宜 1 元，总价一定更低吗？</h2><p>选需求量，按整箱下单，每家运费只计一次。</p>'+opts([30,40,41],qty)+row('南桥织造　¥18 / 件','每箱 10 件 × '+a+' 箱 · 包邮','¥'+x)+row('简布工坊　¥17 / 件','每箱 20 件 × '+b+' 箱 · 运费 ¥14','¥'+y)+'<div class="note" role="status">'+(x<y?'南桥织造':'简布工坊')+'含运总价低 ¥'+Math.abs(x-y)+'，实际买入 '+(x<y?a*10:b*20)+' 件。'+(qty===40?'试试改成 41 件。':'整箱取整会改变结果。')+'</div>';
+ }else if(step===1){
+ str='<h2>哪张适合当主图？</h2><p>点选一张主图，看看 3 张图片如何按货号排序。此处为命名示意。</p><div class="photos">'+[0,1,2].map(i=>'<button data-v="'+i+'" aria-pressed="'+(i===photo)+'"><img src="bag'+i+'.svg" alt="帆布包图片 '+(i+1)+'">IMG_'+(5024+i)+'</button>').join('')+'</div><div class="note" role="status">'+[photo,...[0,1,2].filter(n=>n!==photo)].map((i,j)=>'IMG_'+(5024+i)+' → BAG-02_0'+(j+1)+(j===0?'　主图':'')).join('<br>')+'</div>';
+ }else{
+ let d=received-40;
+ str='<h2>签收明细多了一行，算重单吗？</h2><p>这张订单固定订了 40 个帆布包。杯子分两批到货，按货号与单位分别汇总。切换帆布包签收量试试。</p>'+opts([38,40,42],received)+row('CUP-01　陶瓷杯','订购 72 件 · 签收 48 + 24 件','一致')+row('BAG-02　帆布包','订购 40 件 · 签收 '+received+' 件',d===0?'一致':d>0?'+2':'−2')+'<div class="note '+(d?'hot':'')+'" role="status">'+(d?'BAG-02 '+(d>0?'多收':'少收')+' 2 件。请核对签收原单。':'两款商品的签收数都与订单一致。')+'</div>';
+ }
+ panel.innerHTML=str+'<details><summary>查看对应的电脑版实机截图</summary><a target="_blank" href="screen'+step+'.png" rel="noopener"><img src="screen'+step+'.png" alt="完整版模拟数据截图">打开原图 ↗</a></details>';
+ panel.querySelectorAll('[data-v]').forEach(el=>el.onclick=()=>{const v=+el.dataset.v;if(step===0)qty=v;else if(step===1)photo=v;else received=v;render(v)});
+ if(focus!==undefined)panel.querySelector('[data-v="'+focus+'"]').focus({preventScroll:true});
+}
+tabs.forEach((el,i)=>el.onclick=()=>{step=i;render()});render();
+</script></html>
